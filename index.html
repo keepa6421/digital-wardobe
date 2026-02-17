@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VogueVault | Digital Wardrobe & Outfit Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>VogueVault</h1>
+                <span>Est. 2026</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-view="wardrobe" data-filter="all"><i class="fa-solid fa-house"></i>
+                    All Items</button>
+                <button class="nav-btn" data-view="wardrobe" data-filter="tops"><i class="fa-solid fa-shirt"></i>
+                    Tops</button>
+                <button class="nav-btn" data-view="wardrobe" data-filter="bottoms"><i class="fa-solid fa-socks"></i>
+                    Bottoms</button>
+                <button class="nav-btn" data-view="wardrobe" data-filter="outerwear"><i class="fa-solid fa-vest"></i>
+                    Outerwear</button>
+                <button class="nav-btn" data-view="wardrobe" data-filter="shoes"><i class="fa-solid fa-shoe-prints"></i>
+                    Shoes</button>
+                <button class="nav-btn" data-view="wardrobe" data-filter="accessories"><i class="fa-solid fa-gem"></i>
+                    Accessories</button>
+                <div class="nav-separator"></div>
+                <button class="nav-btn" data-view="outfits">
+                    <i class="fa-solid fa-vest-patches"></i> My Outfits
+                </button>
+            </nav>
+            <!-- Vogue AI button moved to footer -->
+            <div class="sidebar-footer">
+                <button class="ai-btn" id="open-ai-modal">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Vogue AI
+                </button>
+                <button id="open-add-modal" class="btn-gold"><i class="fa-solid fa-plus"></i> Add Item</button>
+            </div>
+        </aside>
+
+        <main class="main-display">
+            <header class="main-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search your vault...">
+                </div>
+                <div class="outfit-preview-toggle">
+                    <button id="toggle-planner" class="btn-outline">Outfit Planner <span
+                            id="outfit-count">0</span></button>
+                </div>
+            </header>
+
+            <!-- Wardrobe View -->
+            <section class="view-section" id="wardrobe-view">
+                <section class="wardrobe-grid" id="wardrobe-grid">
+                    <!-- Items will be injected here -->
+                </section>
+            </section>
+
+            <!-- Outfits View -->
+            <section class="view-section hidden" id="outfits-view">
+                <h2 class="view-title">My Archives</h2>
+                <div class="outfits-grid" id="outfits-grid">
+                    <!-- Saved outfits will be injected here -->
+                </div>
+            </section>
+        </main>
+
+        <section class="outfit-planner-panel" id="outfit-planner">
+            <div class="planner-header">
+                <h2>Current Curation</h2>
+                <button id="close-planner" class="close-btn">&times;</button>
+            </div>
+            <div class="outfit-canvas" id="outfit-canvas">
+                <!-- Selected items for outfit preview -->
+                <p class="empty-msg">Select items from your vault to curate an outfit.</p>
+            </div>
+            <div class="planner-name-input">
+                <input type="text" id="outfit-name-input" placeholder="Name your curation... (e.g., Party Chic)">
+            </div>
+            <div class="planner-footer">
+                <button id="shuffle-outfit" class="btn-outline"><i class="fa-solid fa-shuffle"></i> Shuffle</button>
+                <div class="planner-footer-actions">
+                    <button id="clear-outfit" class="btn-text">Clear All</button>
+                    <button id="save-outfit" class="btn-text">Save Set</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal" id="add-item-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add to Vault</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="add-item-form">
+                <div class="form-group">
+                    <label>Item Description</label>
+                    <input type="text" id="item-name" placeholder="e.g., Silk Charmeuse Blouse" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="item-category" required>
+                        <option value="tops">Tops</option>
+                        <option value="bottoms">Bottoms</option>
+                        <option value="outerwear">Outerwear</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Source</label>
+                    <select id="image-source-type">
+                        <option value="url">Image URL</option>
+                        <option value="file">Gallery (Local File)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="url-input-group">
+                    <label>Image URL</label>
+                    <input type="url" id="item-image-url" placeholder="Paste image link here...">
+                </div>
+                <div class="form-group hidden" id="file-input-group">
+                    <label>Select Image</label>
+                    <input type="file" id="item-image-file" accept="image/*">
+                </div>
+                <button type="submit" class="btn-gold full-width">Curate Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vogue AI Modal -->
+    <div id="ai-modal" class="modal ai-themed">
+        <div class="modal-content ai-gradient">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Vogue AI Assistant</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="ai-input-area">
+                <p>Describe your mood or the occasion, and I'll curate the perfect look.</p>
+                <div class="ai-form-group">
+                    <input type="text" id="ai-prompt"
+                        placeholder="e.g. Vintage Italian Coffee Date, Gala Night, Streetwear Chic...">
+                    <button id="run-ai-curation" class="btn-ai-glow">Curate My Look</button>
+                </div>
+            </div>
+            <div id="ai-loading" class="hidden">
+                <div class="ai-pulse-container">
+                    <div class="pulse"></div>
+                    <p>Analyzing style metadata...</p>
+                </div>
+            </div>
+            <div id="ai-result" class="hidden">
+                <div class="ai-notes">
+                    <p id="ai-curation-text"></p>
+                </div>
+                <div class="ai-recommended-items" id="ai-preview-grid"></div>
+                <div class="ai-actions">
+                    <button id="ai-apply-outfit" class="btn-gold">Apply to Planner</button>
+                    <button class="btn-gold close-modal">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
